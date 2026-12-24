@@ -1,0 +1,26 @@
+{
+  "id": "/jewApp2/",
+  "name": "Jewis cal",
+  "short_name": "Jewis cal",
+  "description": "Kalkulator Jewis cal",
+  "start_url": "/jewApp2/",
+  "scope": "/jewApp2/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#111827",
+  "background_color": "#0b1020",
+  "icons": [
+    {
+      "src": "/jewApp2/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/jewApp2/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
