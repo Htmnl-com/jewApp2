@@ -78,5 +78,13 @@ $('#backAfterDemo').addEventListener('click',()=>showPage('offerPage'));
 $('#closeAfterDemo').addEventListener('click',closeOffer);
 dialog.addEventListener('cancel',e=>{e.preventDefault();showPage('exitPage')});
 </script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/jewApp2/service-worker.js', { scope: '/jewApp2/' })
+      .catch(error => console.warn('Service worker registration failed:', error));
+  });
+}
+</script>
 </body>
 </html>
