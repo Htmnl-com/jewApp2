@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>Jewis cal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111827;color:#f9fafb;font-family:system-ui,-apple-system,sans-serif;padding:20px}.app{width:min(100%,360px);background:#1f2937;padding:22px;border-radius:24px;box-shadow:0 18px 50px #0006}h1{font-size:20px;text-align:center;margin:0 0 16px}.display{min-height:76px;background:#0b1220;border-radius:14px;padding:12px 16px;text-align:right;display:flex;flex-direction:column;justify-content:center;overflow:hidden}.expr{font-size:16px;color:#9ca3af;min-height:22px;overflow-wrap:anywhere}.value{font-size:32px;font-weight:650;overflow-wrap:anywhere}.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}button{border:0;border-radius:14px;min-height:58px;font-size:21px;font-weight:600;color:#f9fafb;background:#374151;touch-action:manipulation}button:active{filter:brightness(1.25);transform:scale(.98)}.op{background:#4f46e5}.special{background:#4b5563}.equal{background:#f59e0b;color:#111827}.zero{grid-column:span 2}dialog{border:0;border-radius:20px;padding:22px;width:min(100% - 32px,380px);max-width:380px;max-height:calc(100dvh - 40px);overflow:auto;background:#fff;color:#111827;text-align:center;box-shadow:0 15px 55px #0008}dialog::backdrop{background:#0009}dialog h2{margin:0 0 8px}dialog p{line-height:1.45}.packages{border:0;padding:0;margin:14px 0;text-align:left;display:grid;gap:8px}.package{display:block;cursor:pointer}.package input{position:absolute;opacity:0;pointer-events:none}.package-body{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 13px;border:2px solid #e5e7eb;border-radius:13px;background:#f9fafb}.package input:checked+.package-body{border-color:#4f46e5;background:#eef2ff}.package input:focus-visible+.package-body{outline:3px solid #a5b4fc;outline-offset:2px}.package-name{font-weight:650}.package-price{white-space:nowrap;color:#4338ca;font-weight:700}.actions{display:flex;gap:10px}.actions button{flex:1;min-height:48px;font-size:15px}.actions.stacked{flex-direction:column}.actions.stacked button{flex:none;width:100%}.close{background:#e5e7eb;color:#111827}.continue{background:#4f46e5;color:white}.modal-page[hidden]{display:none!important}.ad-offer-card{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0;padding:16px;border:2px solid #e5e7eb;border-radius:14px;background:#f9fafb;text-align:left}.ad-plan-name{font-weight:650}.ad-plan-price{color:#4338ca;white-space:nowrap}</style>
+</head>
+<body>
+<main class="app"><h1>🧮 Jewis cal</h1><section class="display" aria-live="polite"><div class="expr" id="expr"></div><div class="value" id="value">0</div></section><section class="keys" id="keys">
+<button class="special" data-action="clear">AC</button><button class="special" data-action="delete">⌫</button><button class="special" data-action="sign">±</button><button class="op" data-op="÷">÷</button>
+<button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button><button class="op" data-op="×">×</button>
+<button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button><button class="op" data-op="−">−</button>
+<button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button><button class="op" data-op="+">+</button>
+<button class="zero" data-digit="0">0</button><button data-action="decimal">.</button><button class="equal" data-action="equals">=</button>
+</section></main>
+<dialog id="offer" aria-labelledby="offer-title">
+<section id="offerPage" class="modal-page">
+<h2 id="offer-title">🔒 Hasilnya Premium!</h2><p>Pilih paket favoritmu 😄</p>
+<fieldset class="packages" aria-label="Pilihan paket">
+<label class="package"><input type="radio" name="premium-package" value="senyum"><span class="package-body"><span class="package-name">Paket Senyum</span><span class="package-price">Rp5.000</span></span></label>
+<label class="package"><input type="radio" name="premium-package" value="sultan"><span class="package-body"><span class="package-name">Paket Sultan Senyum</span><span class="package-price">Rp15.000</span></span></label>
+<label class="package"><input type="radio" name="premium-package" value="cengengesan"><span class="package-body"><span class="package-name">Paket Cengengesan</span><span class="package-price">Rp50.000</span></span></label>
+<label class="package"><input type="radio" name="premium-package" value="tak-terhingga"><span class="package-body"><span class="package-name">Sultan Tak Terhingga</span><span class="package-price">Rp150.000</span></span></label>
+</fieldset>
+<div class="actions"><button class="close" id="dismiss">Langganan 9.999.999 Ads</button><button class="continue" id="unlockPremium">Unlock Premium Ultra Pro Max</button></div>
+</section>
+<section id="exitPage" class="modal-page" hidden><h2>Mau lanjut gimana?</h2><p>Pilih opsi untuk meneruskan.</p><div class="actions stacked"><button class="continue" id="adOption">Tonton iklan</button><button class="continue" id="premiumFromExit">Unlock Premium</button><button class="close" id="backToOffer">Kembali ke paket</button><button class="close" id="closeFromExit">Langganan 9.999.999 Ads</button></div></section>
+<section id="adPage" class="modal-page" hidden aria-live="polite">
+<h2 id="adStepTitle">Ads · Paket 1 dari 3</h2>
+<p id="adStepCopy">Pilih paket langganan Ads premium.</p>
+<div class="ad-offer-card"><span class="ad-plan-name" id="adPlanName">Ads Ultra</span><strong class="ad-plan-price" id="adPlanPrice">Rp999.999</strong></div>
+<div class="actions"><button class="close" id="adBack">Kembali</button><button class="continue" id="adNext">Lanjut</button></div>
+</section>
+<section id="premiumPage" class="modal-page" hidden><h2>✨ Premium Ultra Pro Max</h2><p>Paket premium lanjutan:</p><fieldset class="packages" aria-label="Pilihan premium lanjutan">
+<label class="package"><input type="radio" name="ultra-package" value="ultra" data-name="Ultra Pro Max" data-price="Rp499.000"><span class="package-body"><span class="package-name">Ultra Pro Max</span><span class="package-price">Rp499.000</span></span></label>
+<label class="package"><input type="radio" name="ultra-package" value="sultan-max" data-name="Sultan Ultra Max" data-price="Rp999.000"><span class="package-body"><span class="package-name">Sultan Ultra Max</span><span class="package-price">Rp999.000</span></span></label>
+</fieldset><div class="actions"><button class="close" id="backFromPremium">Kembali</button><button class="continue" id="choosePremium">Lanjutkan</button></div><button class="close" id="closeFromPremium">Langganan 9.999.999 Ads</button></section>
+<section id="confirmPage" class="modal-page" hidden><h2>Konfirmasi paket</h2><p id="selectedPremium">Paket pilihan</p><div class="actions"><button class="close" id="backToPremium">Kembali</button><button class="continue" id="finishPremium">Lanjutkan</button></div></section>
+<section id="donePage" class="modal-page" hidden><h2>Paket terpilih</h2><p id="donePremiumSelection"></p><div class="actions"><button class="close" id="backAfterDemo">Kembali ke paket</button><button class="continue" id="closeAfterDemo">Langganan 9.999.999 Ads</button></div></section>
+</dialog>
+<script>
+const $=s=>document.querySelector(s), exprEl=$('#expr'), valueEl=$('#value'), dialog=$('#offer');
+let current='0', stored=null, op=null, fresh=false, pending=null;
+function render(){valueEl.textContent=current;exprEl.textContent=stored===null?'':`${stored} ${op||''}`}
+function digit(d){if(fresh){current=d;fresh=false}else if(current==='0')current=d;else if(current.length<14)current+=d;render()}
+function choose(o){if(op&&stored!==null&&!fresh)calculate(false);stored=Number(current);op=o;fresh=true;render()}
+function calculate(showOffer=true){if(stored===null||!op)return;const a=stored,b=Number(current);let r;if(op==='+')r=a+b;else if(op==='−')r=a-b;else if(op==='×')r=a*b;else if(op==='÷'){if(b===0){current='Tidak bisa ÷ 0';stored=null;op=null;fresh=true;render();return}r=a/b}pending=String(Number(r.toPrecision(10)));exprEl.textContent=`${stored} ${op} ${current}`;if(showOffer){showPage('offerPage');dialog.showModal()}else{current=pending;stored=null;op=null;fresh=true;render()}}
+function showPage(id){document.querySelectorAll('.modal-page').forEach(page=>page.hidden=true);$('#'+id).hidden=false}
+function closeOffer(){pending=null;dialog.close()}
+const adsPlans=[
+  {name:'Ads Ultra',price:'Rp999.999'},
+  {name:'Ads Sultan Max',price:'Rp4.999.999'},
+  {name:'Ads Supreme Ultra Max',price:'Rp9.999.999'}
+];
+let adsStep=0;
+function renderAdsStep(){const plan=adsPlans[adsStep];$('#adStepTitle').textContent=`Ads · Paket ${adsStep+1} dari ${adsPlans.length}`;$('#adStepCopy').textContent='Pilih paket langganan Ads premium.';$('#adPlanName').textContent=plan.name;$('#adPlanPrice').textContent=plan.price;$('#adNext').textContent=adsStep===adsPlans.length-1?'Selesai':'Lanjut'}
+function openAdsFlow(){adsStep=0;renderAdsStep();showPage('adPage')}
+$('#keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.digit!==undefined)return digit(b.dataset.digit);if(b.dataset.op)return choose(b.dataset.op);switch(b.dataset.action){case'clear':current='0';stored=null;op=null;fresh=false;pending=null;render();break;case'delete':if(!fresh)current=current.length>1?current.slice(0,-1):'0';render();break;case'sign':if(current!=='0')current=current.startsWith('-')?current.slice(1):'-'+current;render();break;case'decimal':if(fresh){current='0.';fresh=false}else if(!current.includes('.'))current+='.';render();break;case'equals':calculate(true)}});
+$('#dismiss').addEventListener('click',()=>showPage('exitPage'));
+$('#unlockPremium').addEventListener('click',()=>showPage('premiumPage'));
+$('#adOption').addEventListener('click',openAdsFlow);
+$('#premiumFromExit').addEventListener('click',()=>showPage('premiumPage'));
+$('#backToOffer').addEventListener('click',()=>showPage('offerPage'));
+$('#closeFromExit').addEventListener('click',closeOffer);
+$('#adBack').addEventListener('click',()=>{if(adsStep>0){adsStep--;renderAdsStep()}else showPage('exitPage')});
+$('#adNext').addEventListener('click',()=>{if(adsStep<adsPlans.length-1){adsStep++;renderAdsStep()}else showPage('exitPage')});
+$('#backFromPremium').addEventListener('click',()=>showPage('exitPage'));
+$('#closeFromPremium').addEventListener('click',closeOffer);
+$('#choosePremium').addEventListener('click',()=>{const selected=$('input[name="ultra-package"]:checked');if(!selected){$('#selectedPremium').textContent='Pilih salah satu paket terlebih dahulu.';return}$('#selectedPremium').textContent=`${selected.dataset.name} · ${selected.dataset.price}`;$('#donePremiumSelection').textContent=`${selected.dataset.name} · ${selected.dataset.price}`;showPage('confirmPage')});
+$('#backToPremium').addEventListener('click',()=>showPage('premiumPage'));
+$('#finishPremium').addEventListener('click',()=>showPage('donePage'));
+$('#backAfterDemo').addEventListener('click',()=>showPage('offerPage'));
+$('#closeAfterDemo').addEventListener('click',closeOffer);
+dialog.addEventListener('cancel',e=>{e.preventDefault();showPage('exitPage')});
+</script>
+</body>
+</html>
